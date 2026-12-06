@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: If you use this work, please cite it as below.
+type: software
+title: 'FreshLoop: ordering, markdown-only pricing, surplus diversion and a batch ledger for produce stores'
+abstract: Offline order sheet, markdown-only shelf pricing, diversion of soft stock to juice, freeze-drying
+  or pre-cut packs, and an append-only ledger that traces every kilogram of every wholesale lot, with a
+  store model and a trial protocol. Concept with working software; it has not yet been run in a store.
+authors:
+- given-names: Hicham
+  family-names: Haddad
+  affiliation: Oasis Agritech
+  orcid: https://orcid.org/0009-0006-3958-1190
+version: 0.1.0
+license: MIT
+repository-code: https://github.com/oasisagritech/oasis-freshloop
+url: https://oasisagritech.org/products/freshloop/
+keywords:
+- food-waste
+- fresh-produce
+- retail
+- markdown-pricing
+- inventory
+- freeze-drying
+- open-hardware
+- egypt

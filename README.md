@@ -1,0 +1,42 @@
+# FreshLoop
+
+Ordering, markdown-only pricing, surplus diversion and a batch ledger for neighbourhood produce stores. Formerly "AIHUT".
+
+FreshLoop answers four questions each day for a fruit and vegetable shop: how much to buy tomorrow, what each crate should cost on the shelf right now, which crates should leave the shelf tonight for juice, freeze-drying or pre-cut packs, and where every kilogram of every wholesale lot ended up. Prices only go down from the morning price; nothing depends on who the shopper is. No cameras on shoppers, no biometrics.
+
+[Blueprint V3](docs/BLUEPRINT_V3.md) · [Store trial protocol](docs/STUDY_PROTOCOL.md) · [Model sweep](docs/sweep.md) · [Parts and costs](BOM.csv) · [Live lab](https://oasisagritech.org/products/freshloop/)
+
+**Stage: concept with working software.** The ordering, pricing and ledger code is tested. The store model runs on assumed inputs. Nothing has been run in a store yet.
+
+## Run it
+
+Python 3.10+, no packages needed.
+
+    python software/freshloop_cli.py simulate              # baseline vs FreshLoop, 28 days
+    python software/freshloop_cli.py simulate --decay 18   # faster-spoiling produce
+    python software/freshloop_cli.py order MANGO --history 96 104 99 --carry 20 \
+        --wholesale 1.10 --retail 1.60 --margin 0.35 --shrink 0.10
+    python software/sweep.py                               # sensitivity table
+    python -m pytest -q tests
+
+## What is in the code
+
+| File | What it does |
+|---|---|
+| `software/freshloop/pricing.py` | Markdown-only shelf price, buy ceiling, glut test |
+| `software/freshloop/ordering.py` | Forecast, usable carryover, one order-sheet line |
+| `software/freshloop/ledger.py` | Append-only SQLite ledger: lots, moves by channel, mass balance, P&L per channel, hash-chain check |
+| `software/freshloop/simulate.py` | One-SKU store model used by the sweep and the browser lab |
+
+## What the model says (assumed inputs, not measurements)
+
+Across 20 seeds, most of the gain comes from ordering less. Markdowns alone change little. Processing is a waste outlet more than a profit centre. The size of the gain depends on how much the store over-buys today. See [Blueprint V3, section 8](docs/BLUEPRINT_V3.md#8-phase-1-result-what-the-store-model-says).
+
+## What it cannot tell you
+
+- Nothing has been run in a store; all results are model output on assumed inputs.
+- Freshness is a staff grading on a photo scale until a camera model is trained and tested.
+- It does not decide food safety. Soft is fine for processing; mould or rot is not, and selling juice needs a licence (see Blueprint section 6).
+- Elasticity, spoilage and processing yields differ by product, city and season.
+
+MIT licence (software). Documents CC BY 4.0. Author: Hicham Haddad (ORCID 0009-0006-3958-1190), Oasis Agritech. Works offline; no cloud service.

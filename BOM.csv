@@ -1,0 +1,18 @@
+variant,ref,part,spec,qty,unit_usd_low,unit_usd_high,source
+Phase 1 bench,C1,Raspberry Pi 5 8 GB with 256 GB NVMe SSD,runs the ledger and the order sheet offline,1,110,140,Planning estimate (official resellers)
+Phase 1 bench,S1,Load cell 20 kg with HX711 amplifier,crate scale at intake and diversion,1,8,15,Planning estimate
+Phase 1 bench,S2,SHT31 temperature and humidity sensor,display and chiller climate,2,6,12,Planning estimate
+Phase 1 bench,V1,1080p USB camera with diffused LED strip,optional: photos of crates for later freshness scoring,1,25,45,Planning estimate
+Phase 1 bench,P1,Small UPS HAT or power bank,keeps the ledger writing through outages,1,20,40,Planning estimate
+Phase 2 store trial,C1,Raspberry Pi 5 8 GB with 256 GB NVMe SSD,store node,1,110,140,Planning estimate (official resellers)
+Phase 2 store trial,S1,Platform scale 60 kg with serial or USB output,intake and diversion weighing,1,,,Needs a quote
+Phase 2 store trial,S2,SHT31 temperature and humidity sensor,display and chiller climate,3,6,12,Planning estimate
+Phase 2 store trial,L1,Electronic shelf labels for the trial SKUs,10 to 20 labels,15,,,Needs a quote
+Phase 2 store trial,L2,ESL base station,matching the labels,1,,,Needs a quote
+Phase 2 store trial,Q1,Label printer for lot IDs,thermal 50 mm,1,40,90,Planning estimate
+Phase 2 store trial,P1,UPS,store node and scale,1,60,120,Planning estimate
+Processing (optional),M1,Harvest Right X-Large commercial freeze dryer,7 trays; maker rates it 11000 lb fresh food a year,1,4995,4995,harvestright.com list price (Dec 2026)
+Processing (optional),M2,Harvest Right HRC100 Pro freeze dryer,65 to 100 lb a batch; 18300 lb a year; 30 A circuit,1,13895,14795,harvestright.com sale and list price (Dec 2026)
+Processing (optional),M3,Commercial cold-press juicer,hydraulic or twin-gear; stainless food contact,1,,,Needs a quote
+Processing (optional),M4,Chamber vacuum sealer,for pre-cut packs,1,,,Needs a quote
+Processing (optional),M5,Split-core CT clamp energy meter,logs freeze-dryer kWh per batch,1,15,40,Planning estimate
