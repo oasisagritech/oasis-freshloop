@@ -39,4 +39,8 @@ Across 20 seeds, most of the gain comes from ordering less. Markdowns alone chan
 - It does not decide food safety. Soft is fine for processing; mould or rot is not, and selling juice needs a licence (see Blueprint section 6).
 - Elasticity, spoilage and processing yields differ by product, city and season.
 
+## Cite
+
+Haddad H. FreshLoop (v0.1.0) [Software]. Oasis Agritech. https://doi.org/10.5281/zenodo.24905379
+
 MIT licence (software). Documents CC BY 4.0. Author: Hicham Haddad (ORCID 0009-0006-3958-1190), Oasis Agritech. Works offline; no cloud service.
