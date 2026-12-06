@@ -17,6 +17,7 @@ Python 3.10+, no packages needed.
     python software/freshloop_cli.py order MANGO --history 96 104 99 --carry 20 \
         --wholesale 1.10 --retail 1.60 --margin 0.35 --shrink 0.10
     python software/sweep.py                               # sensitivity table
+    python paper/analysis.py                               # results tables for the paper
     python -m pytest -q tests
 
 ## What is in the code
@@ -30,7 +31,7 @@ Python 3.10+, no packages needed.
 
 ## What the model says (assumed inputs, not measurements)
 
-Across 20 seeds, most of the gain comes from ordering less. Markdowns alone change little. Processing is a waste outlet more than a profit centre. The size of the gain depends on how much the store over-buys today. See [Blueprint V3, section 8](docs/BLUEPRINT_V3.md#8-phase-1-result-what-the-store-model-says).
+Across 50 seeds, most of the gain comes from ordering less. Markdowns alone more than halve waste. Once ordering is tight, little is left to divert, so processing is a waste outlet more than a profit centre. The size of the gain depends on how much the store over-buys today. See [Blueprint V3, section 8](docs/BLUEPRINT_V3.md#8-phase-1-result-what-the-store-model-says).
 
 ## What it cannot tell you
 

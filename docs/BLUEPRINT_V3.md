@@ -102,25 +102,26 @@ Code: `software/freshloop/ledger.py`.
 
 ## 8. Phase 1 result: what the store model says
 
-`software/simulate.py` is a deterministic one-SKU, 28-day model. It compares a **baseline** store (orders 20% over mean demand, one price all day, discards stock under freshness 50) with FreshLoop. Every input is an **assumption**: demand 100 kg/day ± 30%, wholesale $1.00 ± 25%, base price $1.60, 12 freshness points lost a day, price elasticity 1.5, 2% of stock crushed each night, processing nets $0.80 per raw kg.
+`software/freshloop/simulate.py` is a deterministic one-SKU, 28-day model. It compares a **baseline** store (orders 20% over mean demand, one price all day, discards stock under freshness 50) with FreshLoop. Every input is an **assumption**: demand 100 kg/day ± 30%, wholesale $1.00 ± 25%, base price $1.60, 12 freshness points lost a day, price elasticity 1.5, 2% of stock crushed each night, processing nets $0.80 per raw kg. Three in four shoppers take the freshest crate; one in four (bargain shoppers) takes the cheapest, oldest first at equal price. At each crate, shoppers who will not accept its freshness move on to the next.
 
-Median of 20 seeds (`python software/sweep.py`, full table in `docs/sweep.md`):
+Median of 50 seeds, with the 10th–90th percentile range (`python paper/analysis.py`; full tables in `paper/results/`):
 
-| Arm | Shrink % | Profit change vs baseline |
-|---|---|---|
-| Baseline | 13.9 | — |
-| Ordering only | 3.2 | +31% |
-| Markdown only | 13.5 | +0% |
-| Diversion only | 2.4 | +27% |
-| All three | 0.4 | +34% |
+| Arm | Waste, % of kg bought | Profit change vs baseline | Demand not met |
+|---|---|---|---|
+| Baseline | 13.1 (9.6–15.5) | — | 0.0% |
+| Ordering only | 0.4 (0.3–0.7) | +41% (26 to 53) | 2.0% |
+| Markdown only | 5.9 (3.3–8.2) | +10% (7 to 11) | 0.0% |
+| Diversion only | 2.2 (1.6–2.7) | +27% (17 to 36) | 0.0% |
+| All three | 0.4 (0.3–0.4) | +38% (24 to 51) | 2.1% |
 
 What the model suggests, and what it cannot show:
 
-1. **Most of the gain comes from ordering less.** How much FreshLoop helps depends almost entirely on how much the store over-buys today: with a 5% over-buy the profit gain falls to +7%; with 35% it reaches +97%. So the first thing to measure in a real store is its current over-buy.
-2. **Markdowns alone change little in this model**, because stale stock is mainly a symptom of over-ordering. Markdowns matter more when demand swings unpredictably.
-3. **Processing adds little money** at the assumed $0.80 net per kg (+29% → +39% between $0 and $2). Its value is as a waste outlet. Whether the machines pay back is a question for the trial ledger, not for this model.
-4. **The cost of ordering tighter is unmet demand**, about 2–3% of shoppers at default swing, 7.5% when demand swings ±50%.
-5. FreshLoop's 0.4% shrink is too good to be true. The model assumes perfect weighing, every crate of a lot ages equally, and staff follow every rule. Real shrink will be higher.
+1. **Most of the gain comes from ordering less.** How much FreshLoop helps depends mainly on how much the store over-buys today: with a 5% over-buy the profit gain is +4%; with 35% it is +115%. So the first thing to measure in a real store is its current over-buy.
+2. **Markdowns alone more than halve waste in this model** (13.1% → 5.9%) and add about 10% profit, without turning shoppers away. Their effect depends on the share of bargain shoppers, which no one has measured for a neighbourhood store in Egypt.
+3. **Once ordering is tight, there is little left to divert**, so the assumed value of processing barely changes the result. Processing matters as a waste outlet for a store that keeps over-buying, or for glut buys. Whether the machines pay back is a question for the trial ledger.
+4. **The cost of ordering tighter is unmet demand**, about 2% of shoppers at the default swing and 7.7% when demand swings ±50%.
+5. FreshLoop's 0.4% waste is too good to be true. The model assumes perfect weighing, every crate of a lot ages equally, and staff follow every rule. Real waste will be higher.
+6. An earlier version of this model let every shopper take the freshest crate first and counted a shopper who refused a soft crate as served. That made markdowns look useless. Both were corrected before these results were produced; the change is in the repository history.
 
 ---
 

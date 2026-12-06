@@ -1,0 +1,64 @@
+# Each entry: DOI checked on Crossref (verify_refs.py) and abstract read against `supports`.
+- doi: 10.1016/j.jclepro.2018.02.280
+  title: "Retail store operations and food waste"
+  authors: Teller C, Holweg C, Reiner G, Kotzab H
+  year: 2018
+  journal: Journal of Cleaner Production
+  supports: Across 28 store cases, root causes of retail food waste included erratic demand, inefficient store operations and replenishment policies, and elevated product quality requirements.
+  checked_abstract: true
+- doi: 10.3390/su14095378
+  title: "Managing Perishability in the Fruit and Vegetable Supply Chains"
+  authors: Kirci M, Isaksson O, Seifert R
+  year: 2022
+  journal: Sustainability
+  supports: Using 457,539 store-SKU observations of fresh fruit and vegetables at Switzerland's largest retailer, the study quantified how inventory, order variations and quality issues influence spoilage and discussed the role of inventory age.
+  checked_abstract: true
+- doi: 10.1016/j.ijpe.2017.10.003
+  title: "Quantifying the potential to improve on food waste, freshness and sales for perishables in supermarkets"
+  authors: Broekmeulen RACM, van Donselaar KH
+  year: 2019
+  journal: International Journal of Production Economics
+  supports: The Efficient Frontier gives a lower bound on store waste for any given on-shelf availability, so waste and availability trade against each other.
+  checked_abstract: true
+- doi: 10.1287/mksc.2020.0214
+  title: "Dynamic Pricing and Organic Waste Bans: A Study of Grocery Retailers’ Incentives to Reduce Food Waste"
+  authors: Sanders RE
+  year: 2024
+  journal: Marketing Science
+  supports: A store-product's waste correlated positively with demand uncertainty and profit margin, consistent with the newsvendor model; dynamic pricing can increase ex ante waste, yet was estimated to cut the chain's total planned waste by 17.63%.
+  checked_abstract: true
+- doi: 10.1108/bfj-03-2021-0294
+  title: "Dynamic pricing of perishable food as a sustainable business model"
+  authors: Scholz M, Kulko RD
+  year: 2021
+  journal: British Food Journal
+  supports: Freshness largely determined consumers' willingness to pay for strawberries, and in simulation dynamic pricing cut food waste by up to 53.6% compared with static pricing.
+  checked_abstract: true
+- doi: 10.1080/00207543.2025.2603570
+  title: "Balancing profitability and waste reduction: optimizing markdown policies for retail inventory"
+  authors: Riesenegger L, Hübner A
+  year: 2026
+  journal: International Journal of Production Research
+  supports: In a simulation of customer arrivals and inventory freshness, markdown efficiency depended mainly on how customers withdraw stock, and small discounts reduced food waste by up to 80%.
+  checked_abstract: true
+- doi: 10.1016/j.jclepro.2022.131068
+  title: "Data-driven optimal dynamic pricing strategy for reducing perishable food waste at retailers"
+  authors: Kayikci Y, Demir S, Mangla SK, Subramanian N, Koc B
+  year: 2022
+  journal: Journal of Cleaner Production
+  supports: A dynamic pricing model using IoT sensor freshness scores was investigated in a pilot project on bulk apple sales for retailers in low and middle-income countries.
+  checked_abstract: true
+- doi: 10.7326/0003-4819-130-3-199902020-00005
+  title: "An Outbreak of Escherichia coli O157:H7 Infection from Unpasteurized Commercial Apple Juice"
+  authors: Cody SH, Glynn MK, Farrar JA, Cairns KL, Griffin PM, Kobayashi J, Fyfe M, Hoffman R, King AS, Lewis JH, Swaminathan B, Bryant RG, Vugia DJ
+  year: 1999
+  journal: Annals of Internal Medicine
+  supports: Unpasteurized apple juice from a state-of-the-art plant caused an E. coli O157:H7 outbreak, with one suspected apple lot containing decayed apples, showing unpasteurized juice must be treated as potentially hazardous.
+  checked_abstract: true
+- doi: 10.4315/0362-028x-71.2.356
+  title: "Juice-Associated Outbreaks of Human Illness in the United States, 1995 through 2005"
+  authors: Vojdani JD, Beuchat LR, Tauxe RV
+  year: 2008
+  journal: Journal of Food Protection
+  supports: In response to juice-associated outbreaks the US FDA required juice operations to follow a HACCP plan, and 21 juice outbreaks were reported to CDC from 1995 through 2005.
+  checked_abstract: true

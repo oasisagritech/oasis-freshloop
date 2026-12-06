@@ -21,6 +21,7 @@ DEFAULTS = {
     "decay_per_day": 12.0,       # freshness points lost per day on the shelf
     "start_freshness": 95.0,
     "elasticity": 1.5,           # % more demand per % price cut (assumption)
+    "bargain_share": 0.25,       # share of shoppers who take the cheapest crate, not the freshest
     "baseline_overbuy": 1.20,    # baseline orders 20% above mean demand
     "safety": 0.15,              # FreshLoop safety stock on top of forecast
     "stockout_bump": 0.15,       # a sold-out day is logged as this much above sales (demand was censored)
@@ -80,10 +81,11 @@ def run(**overrides):
             t["bought_kg"] += qty
             t["cost"] += qty * cost
         sold_today = 0.0
+        left = 0.0
         for hour, offset, share in WINDOWS:
-            left = demand * share     # base-equivalent demand in this window
-            for lot in sorted(lots, key=lambda l: l["age"]):
-                if left <= 1e-9 or lot["kg"] <= 1e-9:
+            offers = []   # (lot, price, factor) for every crate on the shelf in this window
+            for lot in lots:
+                if lot["kg"] <= 1e-9:
                     continue
                 f = p["start_freshness"] - p["decay_per_day"] * (lot["age"] + offset)
                 if p["markdown"]:
@@ -94,19 +96,35 @@ def run(**overrides):
                         price = shelf_price(p["base_price"], DIVERT_BELOW, 21)  # deepest clearance
                 else:
                     price = p["base_price"]
-                factor = acceptance(f) * (price / p["base_price"]) ** (-p["elasticity"])
-                if factor <= 0:
-                    continue
-                sold = min(lot["kg"], left * factor)
-                left -= sold / factor
-                lot["kg"] -= sold
-                sold_today += sold
-                t["revenue"] += sold * price
-                if price < p["base_price"] - 1e-9:
-                    t["markdown_kg"] += sold
-                else:
-                    t["fresh_kg"] += sold
-            t["unmet_kg"] += max(0.0, left)
+                acc = acceptance(f)
+                if acc > 0:
+                    offers.append((lot, price, acc, (price / p["base_price"]) ** (-p["elasticity"])))
+            # Bargain shoppers look at the cheapest crate first, oldest first at equal price (stock
+            # rotation); the rest look at the freshest first. At each crate a share `acc` of the
+            # shoppers still looking will take it; the others move on to the next crate. A markdown
+            # makes each buyer take more (`pf`, price response).
+            cheapest = sorted(offers, key=lambda o: (o[1], -o[0]["age"]))
+            freshest = sorted(offers, key=lambda o: o[0]["age"])
+            window_left = 0.0
+            for order, want in ((cheapest, demand * share * p["bargain_share"]),
+                                (freshest, demand * share * (1 - p["bargain_share"]))):
+                for lot, price, acc, pf in order:
+                    if want <= 1e-9:
+                        break
+                    if lot["kg"] <= 1e-9:
+                        continue
+                    sold = min(lot["kg"], want * acc * pf)
+                    want -= sold / pf
+                    lot["kg"] -= sold
+                    sold_today += sold
+                    t["revenue"] += sold * price
+                    if price < p["base_price"] - 1e-9:
+                        t["markdown_kg"] += sold
+                    else:
+                        t["fresh_kg"] += sold
+                window_left += max(0.0, want)
+            t["unmet_kg"] += window_left
+            left = window_left
         stocked_out = left > 1e-6 and all(l["kg"] <= 1e-9 for l in lots)
         history.append(sold_today * (1 + p["stockout_bump"]) if stocked_out else sold_today)
         # close: divert or discard

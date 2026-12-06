@@ -43,7 +43,7 @@ def main():
     print("|---|---|---|---|---|---|")
     for key, values in [("decay_per_day", (8, 12, 18)), ("elasticity", (0.5, 1.5, 2.5)),
                         ("demand_swing", (0.15, 0.30, 0.50)), ("baseline_overbuy", (1.05, 1.20, 1.35)),
-                        ("processing_net_per_kg", (0.0, 0.80, 2.00))]:
+                        ("processing_net_per_kg", (0.0, 0.80, 2.00)), ("bargain_share", (0.0, 0.25, 0.5))]:
         for v in values:
             b, f, lift, unmet = summarise(**{key: v})
             print(f"| {key} | {v} | {b:.1f} | {f:.1f} | {lift:+.0f} | {unmet:.1f} |")
