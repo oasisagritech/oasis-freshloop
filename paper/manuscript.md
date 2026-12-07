@@ -167,7 +167,7 @@ The author develops FreshLoop at Oasis Agritech, which publishes it as free, ope
 
 ## Data availability
 
-Code, model and results scripts: https://doi.org/10.5281/zenodo.24905379 (all versions); the version matching this preprint is release v0.2.0 of https://github.com/oasisagritech/oasis-freshloop. Results are regenerated with `python paper/analysis.py`.
+Code, model and results scripts: https://doi.org/10.5281/zenodo.24905379 (all versions); the version matching this preprint is release v0.2.0, https://doi.org/10.5281/zenodo.24915275. Results are regenerated with `python paper/analysis.py`.
 
 ## References
 
