@@ -66,4 +66,4 @@ Stop B blocks for an SKU if stockouts exceed 3 days in a week, or the owner repo
 
 ## Publication
 
-Data and code under open licences on Zenodo, paper in a methods or data journal (for example MethodsX or Data in Brief) through the `oasis-paper` workflow. Results are reported whatever their direction.
+Data and code under open licences on Zenodo, methods paper as an open preprint on Zenodo and OSF Preprints, linked to the author's ORCID record. Results are reported whatever their direction.

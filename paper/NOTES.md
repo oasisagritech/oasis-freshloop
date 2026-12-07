@@ -1,8 +1,10 @@
-# Notes before submitting to MethodsX
+# Notes on publishing the Phase 1 paper
 
-Questions for Hicham, to settle before submission.
+Decision (6 Dec 2026): no journal for now. The paper is published as an open preprint on Zenodo and OSF Preprints and linked to Hicham's ORCID record. MethodsX was dropped because of its fee (below). Rebuild the PDF with `python paper/build_pdf.py`.
 
-1. **Journal.** MethodsX fits a method article with a model and no field data yet. It is open access with an article charge; check the current fee and any waiver. Alternative: a short paper in *Sustainability* or *Foods* once Phase 2 data exist.
+Earlier notes, kept for a later journal submission:
+
+1. **Journal.** MethodsX fits a method article with a model and no field data yet. It is open access with an article charge: USD 1,660 excluding tax (EUR 1,510, GBP 1,330), from Elsevier's APC price list dated 2 Dec 2026. Elsevier's discounts depend on where every author is based, not the study site; check before submitting. Alternative: a short paper in *Sustainability* or *Foods* once Phase 2 data exist.
 2. **Template.** MethodsX has its own template (specifications table, method details, method validation, limitations). `manuscript.md` follows its order; move the text into the template at submission.
 3. **Results come only from `paper/analysis.py`.** Re-run `python paper/analysis.py` and paste nothing by hand. If the model changes, restore the `{{RESULTS}}` marker from git history and run `--fill` again.
 4. **Model revision.** The manuscript discloses that a first model version (all shoppers freshest-first; refusing shoppers counted as served) made markdowns look useless, and that it was corrected before the results. Keep that disclosure.

@@ -1,0 +1,404 @@
+<!doctype html><meta charset='utf-8'><title>FreshLoop preprint</title><style>
+@page { size: A4; margin: 20mm 18mm; }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 10.5pt; line-height: 1.45; color: #111; }
+h1 { font-size: 17pt; line-height: 1.25; margin: 0 0 8pt; }
+h2 { font-size: 12.5pt; margin: 16pt 0 4pt; border-bottom: 1px solid #bbb; }
+h3 { font-size: 11pt; margin: 12pt 0 3pt; }
+table { border-collapse: collapse; margin: 6pt 0; font-size: 9pt; width: 100%; }
+th, td { border: 1px solid #999; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+code { font-family: Consolas, monospace; font-size: 9pt; }
+a { color: #1a4f8a; text-decoration: none; word-break: break-all; }
+hr { border: 0; border-top: 1px solid #bbb; }
+</style><h1>FreshLoop: an offline method for ordering, markdown-only pricing, surplus diversion and kilogram-level batch accounting in neighbourhood produce stores</h1>
+<p><strong>Preprint, version 1 (6 December 2026). Not peer reviewed.</strong> All results are from a simulation model with assumed inputs, not store measurements.</p>
+<p>Hicham Haddad (ORCID 0009-0006-3958-1190), Oasis Agritech, Egypt. info@oasisagritech.org</p>
+<p>Software: https://github.com/oasisagritech/oasis-freshloop · Archive: https://doi.org/10.5281/zenodo.24905379 · Live model: https://oasisagritech.org/products/freshloop/</p>
+<hr />
+<h2>Abstract</h2>
+<p>Small fruit and vegetable stores order perishable stock daily, usually by habit, price it once, and discard what softens. We describe FreshLoop, an open, offline method that links four steps: (1) a nightly order sheet that subtracts the stock still sellable tomorrow from a moving-average forecast and flags wholesale prices above a margin-derived ceiling; (2) markdown-only shelf pricing, in which the morning price is a ceiling and prices fall only with freshness and closing time, identically for every shopper; (3) diversion of sound but soft stock to juice, freeze-drying or pre-cut packs within machine capacity; and (4) an append-only, hash-chained SQLite ledger that weighs every kilogram of every wholesale lot out to one of seven channels. We also publish a deterministic one-item store model, implemented identically in Python and in a browser, to explore which step matters under stated assumptions. In that model, ordering against the forecast accounts for most of the reduction in waste and the size of the gain depends mainly on how much the store over-buys today; markdowns alone more than halve waste; and once ordering is tight, little remains to divert. These are simulation results on assumed inputs, not store measurements. A single-store A-B-A-B-A-B trial protocol is provided to test the method.</p>
+<ul>
+<li>An order sheet, a markdown-only price rule and a kilogram-level lot ledger that run on one Raspberry Pi without internet.</li>
+<li>A deterministic store model with a browser twin, parity-tested, for exploring the levers before a trial.</li>
+<li>A pre-registrable store-trial protocol whose primary outcome is waste as a share of kilograms received.</li>
+</ul>
+<p><strong>Keywords:</strong> food waste; fresh produce; retail operations; markdown pricing; perishable inventory; traceability</p>
+<h2>Method summary</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Subject area</td>
+<td>Agricultural and biological sciences; operations management</td>
+</tr>
+<tr>
+<td>More specific subject area</td>
+<td>Post-harvest losses in small-format fresh produce retail</td>
+</tr>
+<tr>
+<td>Name of the method</td>
+<td>FreshLoop</td>
+</tr>
+<tr>
+<td>Name and reference of original method</td>
+<td>Not applicable; combines a moving-average order rule, a freshness- and time-based markdown rule and a lot ledger</td>
+</tr>
+<tr>
+<td>Resource availability</td>
+<td>Code (MIT), documents (CC BY 4.0) and model: https://github.com/oasisagritech/oasis-freshloop, archived at https://doi.org/10.5281/zenodo.24905379</td>
+</tr>
+</tbody>
+</table>
+<h2>Background</h2>
+<p>Retail food waste has operational causes. Case studies across store formats trace it to erratic demand, store operations and replenishment policies, and product quality requirements [1]. In daily data on fresh fruit and vegetables at a large retailer, inventory, order variations and quality issues were associated with spoilage, and inventory age mattered [2]. Waste cannot be driven to zero for free: for a given on-shelf availability there is a lower bound on waste [3], and a structural analysis of grocery data found waste rising with demand uncertainty and margin, as the newsvendor model predicts [4].</p>
+<p>Pricing is the second lever. Freshness largely sets willingness to pay for produce, and dynamic pricing reduced waste substantially in simulation [5]. Markdown policies in a simulation of customer withdrawal behaviour cut waste by up to 80%, with efficiency depending on how customers take stock from the shelf [6]. Sensor-based freshness pricing has been piloted for bulk produce in a low- and middle-income setting [7]. Dynamic pricing is not automatically beneficial: it can raise planned waste, even where it lowers it overall [4].</p>
+<p>Most of this work concerns supermarket chains with forecasting systems. Neighbourhood produce stores of 200–500 m², common in Egypt and many other cities, typically order by habit at a wholesale market and keep no record of where each crate ends up. FreshLoop is designed for them: cheap, offline, and auditable. It deliberately excludes shopper identification and personalised prices.</p>
+<h2>Method details</h2>
+<h3>Lot identity and the ledger</h3>
+<p>Each wholesale crate receives a lot ID at intake (for example <code>LOT-20261206-STR-01</code>), with supplier, mass and cost per kilogram, printed as a label. Every kilogram leaving a lot is weighed and booked to one channel: FRESH, MARKDOWN, JUICE, FREEZEDRY, PRECUT, COMPOST or WASTE, with any revenue and extra cost (bottles, pouches, energy, labour). The ledger refuses an outflow that would exceed the lot's received mass by more than 50 g. Tables are SQLite with triggers that abort any UPDATE or DELETE; each row stores the SHA-256 of the previous row's canonical JSON, so a copy that was edited outside the program fails <code>verify()</code>. Corrections are new rows. Nightly reports give net value per raw kilogram for each channel and item, and waste share = (WASTE + COMPOST) / weighed outflow. (Code: <code>software/freshloop/ledger.py</code>.)</p>
+<h3>Freshness score</h3>
+<p>In the first deployment a staff member grades each crate on a printed five-step photo scale per product, converted to 0–100. A camera-based score is out of scope until graded photographs from a trial exist to train and test it.</p>
+<h3>Order sheet</h3>
+<p>Each night, for each item:</p>
+<ul>
+<li>forecast = mean of the last seven days' sales × weather factor; a sold-out day is entered 15% above its sales because demand was censored;</li>
+<li>usable carryover = stock whose freshness tomorrow morning will be ≥ 60;</li>
+<li>fresh order = forecast × (1 + 0.15) − usable carryover;</li>
+<li>buy ceiling = target retail price × (1 − target margin) × (1 − expected shrink); prices above it are flagged and non-essential items cut by half;</li>
+<li>a processing buy up to one day's machine capacity is flagged when the wholesale price is at least 30% below its 30-day mean.</li>
+</ul>
+<p>(Code: <code>software/freshloop/ordering.py</code>.)</p>
+<h3>Markdown-only shelf price</h3>
+<p>For base price <em>B</em>, freshness <em>f</em> and hour <em>h</em>: if <em>f</em> &lt; 60 the crate leaves the shelf at closing; if <em>h</em> ≥ 18 and <em>f</em> &lt; 76 the discount is 20% at <em>f</em> = 75 rising linearly to 35% at <em>f</em> = 60; otherwise if <em>f</em> &lt; 80 the discount is 10%; else none. Prices round to 0.05 and never exceed <em>B</em>. Prices do not depend on the shopper. (Code: <code>software/freshloop/pricing.py</code>.)</p>
+<h3>Diversion and food safety</h3>
+<p>At closing, crates whose next-morning freshness falls below 60 go to processing up to machine capacity; the remainder is waste. Only sound produce may be processed: mould, rot or insect damage goes to compost. Unpasteurised juice has caused serious outbreaks, including one in which decayed apples were among the suspected sources [8], and juice outbreaks led to mandatory HACCP plans in US juice production [9]. FreshLoop therefore assumes juice is sold the same day under local licence or given a pathogen-reduction step.</p>
+<h3>Store model</h3>
+<p>The model (<code>software/freshloop/simulate.py</code>, browser twin <code>freshloop-sim.js</code>) simulates one item for 28 days. Daily demand and wholesale price vary uniformly around their means using a Park–Miller generator, so runs are exactly reproducible in both languages. Each day has three selling windows (09:00, 14:00, 19:00) taking 45%, 35% and 20% of demand. A share of shoppers (default 25%) looks at the cheapest crate first, oldest first at equal price; the rest look at the freshest first. At each crate, the share of shoppers still looking who accept it is 1 at freshness ≥ 70, falling linearly to 0 at 50; those who refuse move on. A markdown raises the quantity each accepting shopper takes by (price/<em>B</em>)^−ε. Each night 2% of stock on hand is lost to handling, stock below freshness 50 is discarded, and with diversion on, stock whose next-morning freshness is below 60 is diverted up to capacity. The baseline orders 20% above mean demand, sells at <em>B</em> all day and does not divert. Table 1 lists every input.</p>
+<p><strong>Table 1.</strong> Model inputs. All are assumptions for exploration, not measurements.</p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Days per run</td>
+<td>28</td>
+</tr>
+<tr>
+<td>Mean demand at base price</td>
+<td>100 kg/day, ±30% uniform</td>
+</tr>
+<tr>
+<td>Wholesale price</td>
+<td>$1.00/kg, ±25% uniform</td>
+</tr>
+<tr>
+<td>Base retail price <em>B</em></td>
+<td>$1.60/kg</td>
+</tr>
+<tr>
+<td>Freshness at arrival; loss per day</td>
+<td>95; 12 points</td>
+</tr>
+<tr>
+<td>Price response ε</td>
+<td>1.5</td>
+</tr>
+<tr>
+<td>Bargain-shopper share</td>
+<td>25%</td>
+</tr>
+<tr>
+<td>Baseline over-buy</td>
+<td>20%</td>
+</tr>
+<tr>
+<td>FreshLoop safety stock; stock-out adjustment</td>
+<td>15%; 15%</td>
+</tr>
+<tr>
+<td>Nightly handling loss</td>
+<td>2%</td>
+</tr>
+<tr>
+<td>Discard threshold</td>
+<td>freshness 50</td>
+</tr>
+<tr>
+<td>Processing capacity; net value</td>
+<td>30 kg/day; $0.80 per raw kg (raw cost excluded)</td>
+</tr>
+</tbody>
+</table>
+<h2>Method validation</h2>
+<h3>Software checks</h3>
+<p>Seventeen unit tests cover the worked price example (base $1.60: $1.45 for a ripening crate, $1.15 at freshness 68 after 18:00), that no price exceeds the base and none rises as freshness falls, the buy ceiling, glut detection, carryover, the ledger's mass balance, channel profit, append-only enforcement, hash-chain verification after reopening and its failure after tampering, the generator, determinism, and mass balance of the store model. A separate test checks that the browser model returns the same totals as the Python model to within 0.001 on a grid of prices and on seven model configurations.</p>
+<h3>Model results</h3>
+<p><em>Simulation results on assumed inputs (Table 1), 50 seeds of 28 days each. Median, with the 10th to 90th percentile range in brackets. These are not store measurements.</em></p>
+<p><strong>Table 2.</strong> Waste, profit and unmet demand by lever.</p>
+<table>
+<thead>
+<tr>
+<th>Arm</th>
+<th>Waste, % of kg bought</th>
+<th>Profit change vs baseline, %</th>
+<th>Demand not met, %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baseline</td>
+<td>13.1 (9.6 to 15.5)</td>
+<td>—</td>
+<td>0.0 (0.0 to 0.2)</td>
+</tr>
+<tr>
+<td>Ordering only</td>
+<td>0.4 (0.3 to 0.7)</td>
+<td>41 (26 to 53)</td>
+<td>2.0 (1.1 to 4.0)</td>
+</tr>
+<tr>
+<td>Markdown only</td>
+<td>5.9 (3.3 to 8.2)</td>
+<td>10 (7 to 11)</td>
+<td>0.0 (0.0 to 0.2)</td>
+</tr>
+<tr>
+<td>Diversion only</td>
+<td>2.2 (1.6 to 2.7)</td>
+<td>27 (17 to 36)</td>
+<td>0.0 (0.0 to 0.2)</td>
+</tr>
+<tr>
+<td>All three</td>
+<td>0.4 (0.3 to 0.4)</td>
+<td>38 (24 to 51)</td>
+<td>2.1 (1.2 to 4.0)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Table 3.</strong> Sensitivity of the full system (all three levers) to one input at a time; other inputs at their defaults. Medians.</p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Value</th>
+<th>Baseline waste %</th>
+<th>FreshLoop waste %</th>
+<th>Profit change %</th>
+<th>Demand not met %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>baseline_overbuy</code></td>
+<td>1.05</td>
+<td>3.3</td>
+<td>0.4</td>
+<td>+4</td>
+<td>2.1</td>
+</tr>
+<tr>
+<td><code>baseline_overbuy</code></td>
+<td>1.2</td>
+<td>13.1</td>
+<td>0.4</td>
+<td>+38</td>
+<td>2.1</td>
+</tr>
+<tr>
+<td><code>baseline_overbuy</code></td>
+<td>1.35</td>
+<td>21.6</td>
+<td>0.4</td>
+<td>+115</td>
+<td>2.1</td>
+</tr>
+<tr>
+<td><code>decay_per_day</code></td>
+<td>8</td>
+<td>10.8</td>
+<td>0.4</td>
+<td>+40</td>
+<td>2.1</td>
+</tr>
+<tr>
+<td><code>decay_per_day</code></td>
+<td>12</td>
+<td>13.1</td>
+<td>0.4</td>
+<td>+38</td>
+<td>2.1</td>
+</tr>
+<tr>
+<td><code>decay_per_day</code></td>
+<td>18</td>
+<td>14.2</td>
+<td>0.4</td>
+<td>+37</td>
+<td>2.3</td>
+</tr>
+<tr>
+<td><code>demand_swing</code></td>
+<td>0.15</td>
+<td>13.3</td>
+<td>0.3</td>
+<td>+43</td>
+<td>0.1</td>
+</tr>
+<tr>
+<td><code>demand_swing</code></td>
+<td>0.3</td>
+<td>13.1</td>
+<td>0.4</td>
+<td>+38</td>
+<td>2.1</td>
+</tr>
+<tr>
+<td><code>demand_swing</code></td>
+<td>0.5</td>
+<td>13.2</td>
+<td>0.4</td>
+<td>+28</td>
+<td>7.7</td>
+</tr>
+<tr>
+<td><code>elasticity</code></td>
+<td>0.5</td>
+<td>13.1</td>
+<td>0.4</td>
+<td>+37</td>
+<td>2.0</td>
+</tr>
+<tr>
+<td><code>elasticity</code></td>
+<td>1.5</td>
+<td>13.1</td>
+<td>0.4</td>
+<td>+38</td>
+<td>2.1</td>
+</tr>
+<tr>
+<td><code>elasticity</code></td>
+<td>2.5</td>
+<td>13.1</td>
+<td>0.4</td>
+<td>+40</td>
+<td>2.1</td>
+</tr>
+<tr>
+<td><code>processing_net_per_kg</code></td>
+<td>0.0</td>
+<td>13.1</td>
+<td>0.4</td>
+<td>+38</td>
+<td>2.1</td>
+</tr>
+<tr>
+<td><code>processing_net_per_kg</code></td>
+<td>0.8</td>
+<td>13.1</td>
+<td>0.4</td>
+<td>+38</td>
+<td>2.1</td>
+</tr>
+<tr>
+<td><code>processing_net_per_kg</code></td>
+<td>2.0</td>
+<td>13.1</td>
+<td>0.4</td>
+<td>+38</td>
+<td>2.1</td>
+</tr>
+<tr>
+<td><code>handling_loss</code></td>
+<td>0.0</td>
+<td>13.0</td>
+<td>0.0</td>
+<td>+39</td>
+<td>2.1</td>
+</tr>
+<tr>
+<td><code>handling_loss</code></td>
+<td>0.02</td>
+<td>13.1</td>
+<td>0.4</td>
+<td>+38</td>
+<td>2.1</td>
+</tr>
+<tr>
+<td><code>handling_loss</code></td>
+<td>0.05</td>
+<td>13.3</td>
+<td>0.9</td>
+<td>+37</td>
+<td>2.0</td>
+</tr>
+<tr>
+<td><code>bargain_share</code></td>
+<td>0.0</td>
+<td>14.7</td>
+<td>0.4</td>
+<td>+35</td>
+<td>3.1</td>
+</tr>
+<tr>
+<td><code>bargain_share</code></td>
+<td>0.25</td>
+<td>13.1</td>
+<td>0.4</td>
+<td>+38</td>
+<td>2.1</td>
+</tr>
+<tr>
+<td><code>bargain_share</code></td>
+<td>0.5</td>
+<td>11.6</td>
+<td>0.4</td>
+<td>+40</td>
+<td>1.9</td>
+</tr>
+</tbody>
+</table>
+<h3>Interpretation</h3>
+<p>Under these assumptions the order sheet does most of the work, and its value scales with the baseline store's over-buy, which should therefore be measured first in any real store. Markdowns alone more than halve waste without turning shoppers away; how much they help depends on the share of shoppers who take the cheapest crate, a quantity not yet measured for neighbourhood stores. Once ordering is tight, little stock is left to divert, so the assumed value of processing barely affects the result. Processing matters for a store that keeps over-buying or makes deliberate glut purchases. The cost of tight ordering is unmet demand, which rises with demand volatility. These directions are consistent with the operations literature [1–4], but the magnitudes come from assumed inputs.</p>
+<h3>Model revision disclosed</h3>
+<p>A first version of the model let every shopper take the freshest crate first and counted a shopper who refused a soft crate as served. Under it, markdowns alone had no effect. Both were corrected before the results above were produced; the history is public in the repository.</p>
+<h2>Limitations</h2>
+<ul>
+<li>No store data. All results are model output on assumed inputs and should not be quoted as expected savings.</li>
+<li>FreshLoop's near-zero waste in the model is optimistic: it assumes perfect weighing, uniform ageing within a lot and full compliance.</li>
+<li>One item at a time; substitution between items is not modelled.</li>
+<li>Freshness is a staff grading; inter-rater agreement is unknown.</li>
+<li>The method does not judge food safety; processing requires local licensing.</li>
+</ul>
+<h2>Planned validation (Phase 2)</h2>
+<p>One store, 12 weeks, six two-week blocks (A current practice, B FreshLoop), 10–20 high-waste items, ledger running in both conditions. Primary outcome: waste as a share of kilograms received per item-week. Secondary: gross profit per kilogram bought, stockouts, markdown depth, net value per kilogram of each processing line. Linear mixed model with item and block as random effects. Protocol in <code>docs/STUDY_PROTOCOL.md</code>, to be pre-registered on OSF before the first block.</p>
+<h2>Ethics statement</h2>
+<p>No human participants or personal data were involved in this work. The method excludes biometric identification and personalised pricing by design.</p>
+<h2>CRediT author statement</h2>
+<p>Hicham Haddad: conceptualisation, methodology, software, writing.</p>
+<h2>Declaration of competing interests</h2>
+<p>The author develops FreshLoop at Oasis Agritech, which publishes it as free, open-source software (MIT licence). No external funding was received for this work.</p>
+<h2>Data availability</h2>
+<p>Code, model and results scripts: https://doi.org/10.5281/zenodo.24905379 (all versions); the version matching this preprint is release v0.2.0 of https://github.com/oasisagritech/oasis-freshloop. Results are regenerated with <code>python paper/analysis.py</code>.</p>
+<h2>References</h2>
+<ol>
+<li>Teller C, Holweg C, Reiner G, Kotzab H. Retail store operations and food waste. Journal of Cleaner Production. 2018. https://doi.org/10.1016/j.jclepro.2018.02.280</li>
+<li>Kirci M, Isaksson O, Seifert R. Managing Perishability in the Fruit and Vegetable Supply Chains. Sustainability. 2022. https://doi.org/10.3390/su14095378</li>
+<li>Broekmeulen RACM, van Donselaar KH. Quantifying the potential to improve on food waste, freshness and sales for perishables in supermarkets. International Journal of Production Economics. 2019. https://doi.org/10.1016/j.ijpe.2017.10.003</li>
+<li>Sanders RE. Dynamic Pricing and Organic Waste Bans: A Study of Grocery Retailers’ Incentives to Reduce Food Waste. Marketing Science. 2024. https://doi.org/10.1287/mksc.2020.0214</li>
+<li>Scholz M, Kulko RD. Dynamic pricing of perishable food as a sustainable business model. British Food Journal. 2021. https://doi.org/10.1108/bfj-03-2021-0294</li>
+<li>Riesenegger L, Hübner A. Balancing profitability and waste reduction: optimizing markdown policies for retail inventory. International Journal of Production Research. 2026. https://doi.org/10.1080/00207543.2025.2603570</li>
+<li>Kayikci Y, Demir S, Mangla SK, Subramanian N, Koc B. Data-driven optimal dynamic pricing strategy for reducing perishable food waste at retailers. Journal of Cleaner Production. 2022. https://doi.org/10.1016/j.jclepro.2022.131068</li>
+<li>Cody SH, Glynn MK, Farrar JA, et al. An Outbreak of Escherichia coli O157:H7 Infection from Unpasteurized Commercial Apple Juice. Annals of Internal Medicine. 1999. https://doi.org/10.7326/0003-4819-130-3-199902020-00005</li>
+<li>Vojdani JD, Beuchat LR, Tauxe RV. Juice-Associated Outbreaks of Human Illness in the United States, 1995 through 2005. Journal of Food Protection. 2008. https://doi.org/10.4315/0362-028x-71.2.356</li>
+</ol>

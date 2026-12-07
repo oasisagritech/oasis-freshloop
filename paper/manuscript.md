@@ -1,6 +1,6 @@
 # FreshLoop: an offline method for ordering, markdown-only pricing, surplus diversion and kilogram-level batch accounting in neighbourhood produce stores
 
-**Draft for MethodsX (method article). Not submitted.**
+**Preprint, version 1 (6 December 2026). Not peer reviewed.** All results are from a simulation model with assumed inputs, not store measurements.
 
 Hicham Haddad (ORCID 0009-0006-3958-1190), Oasis Agritech, Egypt. info@oasisagritech.org
 
@@ -18,7 +18,7 @@ Small fruit and vegetable stores order perishable stock daily, usually by habit,
 
 **Keywords:** food waste; fresh produce; retail operations; markdown pricing; perishable inventory; traceability
 
-## Specifications table
+## Method summary
 
 | | |
 |---|---|
@@ -163,11 +163,11 @@ Hicham Haddad: conceptualisation, methodology, software, writing.
 
 ## Declaration of competing interests
 
-To be confirmed before submission (see NOTES.md).
+The author develops FreshLoop at Oasis Agritech, which publishes it as free, open-source software (MIT licence). No external funding was received for this work.
 
 ## Data availability
 
-Code, model and results scripts: https://doi.org/10.5281/zenodo.24905379. Results are regenerated with `python paper/analysis.py`.
+Code, model and results scripts: https://doi.org/10.5281/zenodo.24905379 (all versions); the version matching this preprint is release v0.2.0 of https://github.com/oasisagritech/oasis-freshloop. Results are regenerated with `python paper/analysis.py`.
 
 ## References
 
