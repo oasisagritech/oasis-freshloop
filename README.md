@@ -4,7 +4,7 @@ Ordering, markdown-only pricing, surplus diversion and a batch ledger for neighb
 
 FreshLoop answers four questions each day for a fruit and vegetable shop: how much to buy tomorrow, what each crate should cost on the shelf right now, which crates should leave the shelf tonight for juice, freeze-drying or pre-cut packs, and where every kilogram of every wholesale lot ended up. Prices only go down from the morning price; nothing depends on who the shopper is. No cameras on shoppers, no biometrics.
 
-[Blueprint V3](docs/BLUEPRINT_V3.md) · [Store trial protocol](docs/STUDY_PROTOCOL.md) · [Model sweep](docs/sweep.md) · [Parts and costs](BOM.csv) · [Live lab](https://oasisagritech.org/products/freshloop/)
+[Phase 1 preprint](https://doi.org/10.5281/zenodo.24915644) · [Blueprint V3](docs/BLUEPRINT_V3.md) · [Store trial protocol](docs/STUDY_PROTOCOL.md) · [Model sweep](docs/sweep.md) · [Parts and costs](BOM.csv) · [Live lab](https://oasisagritech.org/products/freshloop/)
 
 **Stage: concept with working software.** The ordering, pricing and ledger code is tested. The store model runs on assumed inputs. Nothing has been run in a store yet.
 
@@ -42,6 +42,12 @@ Across 50 seeds, most of the gain comes from ordering less. Markdowns alone more
 
 ## Cite
 
-Haddad H. FreshLoop (v0.1.0) [Software]. Oasis Agritech. https://doi.org/10.5281/zenodo.24905379
+Paper (preprint, not peer reviewed):
+
+Haddad H. (2026). FreshLoop: an offline method for ordering, markdown-only pricing, surplus diversion and kilogram-level batch accounting in neighbourhood produce stores. Zenodo. https://doi.org/10.5281/zenodo.24915644
+
+Software (this version; [all versions](https://doi.org/10.5281/zenodo.24905379)):
+
+Haddad H. FreshLoop (v0.2.0) [Software]. Oasis Agritech. https://doi.org/10.5281/zenodo.24915275
 
 MIT licence (software). Documents CC BY 4.0. Author: Hicham Haddad (ORCID 0009-0006-3958-1190), Oasis Agritech. Works offline; no cloud service.
