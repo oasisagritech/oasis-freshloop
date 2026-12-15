@@ -9,3 +9,4 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install pytest && python -m pytest -q tests paper
+      - run: python -m pip install -r virtual-store/requirements.txt && python -m pytest -q virtual-store/tests

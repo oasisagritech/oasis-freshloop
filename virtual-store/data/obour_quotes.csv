@@ -1,0 +1,18 @@
+date,commodity,min_egp_kg,max_egp_kg,source_url,original_source,note
+2023-12-01,Tomatoes,3.5,6.5,https://www.tridge.com/news/ARE-0AEF7E85,Masrawy,Tridge copy of a press report; accessed 2026-12-15
+2023-12-01,Potatoes,8,15,https://www.tridge.com/news/ARE-0AEF7E85,Masrawy,
+2023-12-01,Onions,14,20,https://www.tridge.com/news/ARE-0AEF7E85,Masrawy,
+2023-12-01,Eggplants,3.5,5.5,https://www.tridge.com/news/ARE-0AEF7E85,Masrawy,local eggplant
+2023-12-01,Beans (green),5,6.5,https://www.tridge.com/news/ARE-0AEF7E85,Masrawy,
+2024-11-10,Tomatoes,5,11,https://www.tridge.com/news/vegetable-prices-in-the-wholesale-obour-mark-gtzswk,Akhbar Al-Youm,
+2024-11-10,Cucumbers (medium sized),6,10,https://www.tridge.com/news/vegetable-prices-in-the-wholesale-obour-mark-gtzswk,Akhbar Al-Youm,
+2024-11-10,Onions,12,18,https://www.tridge.com/news/vegetable-prices-in-the-wholesale-obour-mark-gtzswk,Akhbar Al-Youm,
+2024-11-10,Eggplants,6,9,https://www.tridge.com/news/vegetable-prices-in-the-wholesale-obour-mark-gtzswk,Akhbar Al-Youm,local eggplant
+2024-11-10,Beans (green),10,13,https://www.tridge.com/news/vegetable-prices-in-the-wholesale-obour-mark-gtzswk,Akhbar Al-Youm,
+2024-11-10,Potatoes,12,16,https://www.tridge.com/news/vegetable-prices-in-the-wholesale-obour-mark-gtzswk,Akhbar Al-Youm,
+2024-12-03,Tomatoes,3.5,6.5,https://www.tridge.com/news/vegetable-prices-in-the-wholesale-obour-mark-jmjabz,Akhbar Al-Youm,
+2024-12-03,Cucumbers (medium sized),9,13,https://www.tridge.com/news/vegetable-prices-in-the-wholesale-obour-mark-jmjabz,Akhbar Al-Youm,
+2024-12-03,Onions,15,20,https://www.tridge.com/news/vegetable-prices-in-the-wholesale-obour-mark-jmjabz,Akhbar Al-Youm,
+2024-12-03,Eggplants,9,13,https://www.tridge.com/news/vegetable-prices-in-the-wholesale-obour-mark-jmjabz,Akhbar Al-Youm,local eggplant
+2024-12-03,Beans (green),8,12,https://www.tridge.com/news/vegetable-prices-in-the-wholesale-obour-mark-jmjabz,Akhbar Al-Youm,
+2024-12-03,Potatoes,5,10,https://www.tridge.com/news/vegetable-prices-in-the-wholesale-obour-mark-jmjabz,Akhbar Al-Youm,

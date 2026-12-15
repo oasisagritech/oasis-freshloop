@@ -1,0 +1,91 @@
+{
+  "_about": "Running costs for the simulated FreshLoop shop in Sadat City. Every figure has a source and a status: 'official' (read from a government or regulator page), 'press' (official decision reported by the press), 'listing' (from property listings) or 'estimate' (our assumption, stated, with a sensitivity range). Accessed 2026-12-15 unless noted. Money in EGP.",
+
+  "electricity": {
+    "status": "official",
+    "consumption_kwh_month": {"value": 450, "status": "estimate", "range": [250, 900],
+      "note": "Lights, scale, a fan and one small upright display cooler for leafy items. Not measured."},
+    "billing_rule": "Commercial low-voltage. The month's total kWh falls in one bracket and the whole month is priced at that bracket's rate (nested labels 0-100, 0-250, 0-600 on the EgyptERA tables). The flat rule is not written on the official pages; it is how the tables are labelled and how the cross-check repository computes bills.",
+    "periods": [
+      {"from": "2023-07-01", "to": "2023-12-31",
+       "source": "EgyptERA, commercial tariff FY 2023-2024, https://egyptera.org/ar/Tarrif2023N.aspx (start date not stated on the page; taken as the fiscal year start)",
+       "brackets": [[100, 65, 5], [250, 120, 15], [600, 140, 20], [1000, 155, 25], [null, 160, 40]]},
+      {"from": "2024-01-01", "to": "2024-07-31",
+       "source": "EgyptERA, Electricity Tariff 1/1/2024 to 31/7/2024, https://egyptera.org/en/Tarrif2024N.aspx",
+       "brackets": [[100, 65, 5], [250, 136, 15], [600, 150, 20], [1000, 165, 25], [null, 180, 40]]},
+      {"from": "2024-08-01", "to": "2026-03-31",
+       "source": "EgyptERA, Electricity Tariff from August 2024, https://egyptera.org/en/TarrifAug2024.aspx (page header says 'Starting From 1/9/2024'; the site menu says August 2024; we use 1 August)",
+       "brackets": [[100, 85, 5], [250, 168, 15], [600, 220, 20], [1000, 227, 25], [null, 233, 40]]},
+      {"from": "2026-04-01", "to": null,
+       "source": "EgyptERA, Electricity Tariff Starting From April 2026, https://egyptera.org/en/TarrifApril2026.aspx",
+       "brackets": [[100, 162, 5], [250, 216, 15], [600, 264, 20], [1000, 274, 25], [null, 279, 40]]}
+    ],
+    "bracket_format": "[upper kWh (null = no limit), piastres per kWh, customer service charge EGP per month]"
+  },
+
+  "wages": {
+    "status": "press",
+    "staff": {"value": 2, "status": "estimate", "range": [1, 3],
+      "note": "Two paid staff cover a 7-day, roughly 12-hour shop. The owner's own time is not costed (see README)."},
+    "employer_extra_share": {"value": 0.0, "status": "estimate",
+      "note": "The May 2024 decree states the 6,000 minimum includes the employer social-insurance share, so nothing is added on top. A 0.1875 add-on is tested as a sensitivity."},
+    "minimum_wage_private_sector": [
+      {"from": "2023-01-01", "egp_month": 2700, "source": "National Wages Council; Ahram Online, https://english.ahram.org.eg/News/483374.aspx"},
+      {"from": "2023-07-01", "egp_month": 3000, "source": "National Wages Council, as reported in the press (Bloomberg Law, https://news.bloomberglaw.com/payroll/egypt-raises-minimum-wage-for-private-sector-to-egp7-000-month, gives the step history)"},
+      {"from": "2024-01-01", "egp_month": 3500, "source": "National Wages Council; Cairo Governorate news, https://cairo.gov.eg/en/news/news-eng/2024/5825430c1b2140af9bb3554fb199826d"},
+      {"from": "2024-05-01", "egp_month": 6000, "source": "National Wages Council decision, effective 1 May 2024; Cairo Governorate news (same page) and Ahram Online, https://english.ahram.org.eg/News/522973.aspx"},
+      {"from": "2025-03-01", "egp_month": 7000, "source": "National Wages Council, effective 1 March 2025; Bloomberg Law (above) and Cairo Governorate news, https://cairo.gov.eg/en/news/news-eng/2025/f3273c72b254422198c3f5da7bd5fad6"},
+      {"from": "2027-01-01", "egp_month": 8500, "source": "National Wages Council, 15 Nov 2026, effective 1 Jan 2027; Egyptian Streets, https://egyptianstreets.com/2026/11/16/egypt-sets-private-sector-minimum-wage-at-egp-8500-starting-2027/ (after the backtest window; used only for the forward view)"}
+    ]
+  },
+
+  "rent": {
+    "status": "estimate",
+    "shop_m2": 30,
+    "egp_month_at_2026_12": {"value": 9000, "range": [5000, 15000]},
+    "indexation": "Rent is back-cast through the window with the CPI general index (a 9,000 rent in Dec 2026 is about 5,900 in Nov 2023). Real leases step up once a year; this is a smoothing assumption.",
+    "evidence": "No shop-for-rent listing in Sadat City could be found on 2026-12-15 (Dubizzle Sadat pages: none; Bayut: none; Aqarmap: blocked, HTTP 403). Nearest listings on Dubizzle that day: Tanta 50 m2 at EGP 35,000/month; Mahalla El-Kubra 60 m2 at 20,000; Zahraa El-Maadi (Cairo) 25 m2 at 7,000. Sadat City is a new town with lower commercial demand than Tanta or Mahalla, so we take EGP 300/m2/month for a 30 m2 neighbourhood unit and test 5,000 to 15,000.",
+    "sources": ["https://www.dubizzle.com.eg/properties/commercial-for-rent/sadat/", "https://www.dubizzle.com.eg/properties/sadat/", "https://www.bayut.eg/en/sadat-city/commercial-for-rent/"]
+  },
+
+  "water": {
+    "status": "estimate",
+    "m3_month": 6,
+    "egp_per_m3_water_2026": 13.0,
+    "egp_per_m3_sewage_2026": 4.5,
+    "sewage_volume_share": 0.8,
+    "source": "Commercial unified rate EGP 13/m3 water plus sewage charge, as reproduced from Holding Company for Water and Wastewater tables in Assolombarda, 'Egitto: guida all'apertura di un nuovo business 2024', https://assolombarda.it/servizi/internazionalizzazione/documenti/egitto-guida-allapertura-di-un-nuovo-business-2024. The effective date is not shown; back-cast with CPI. The bill is small (under EGP 110/month) and does not move results."
+  },
+
+  "transport": {
+    "status": "estimate",
+    "egp_per_day_at_2024_06": {"value": 350, "range": [200, 600]},
+    "indexation": "CPI general index",
+    "note": "One shared pickup run a day from the Sadat/Menouf wholesale yards (Obour is about 90 km away; a small shop does not drive there daily). Not measured."
+  },
+
+  "other_overheads": {
+    "status": "estimate",
+    "egp_month_at_2024_06": {"value": 1500, "range": [800, 3000]},
+    "indexation": "CPI general index",
+    "note": "Plastic bags, phone and data, cleaning, small repairs, municipal cleaning fee (collected on the electricity bill), crate and scale upkeep."
+  },
+
+  "turnover_tax": {
+    "status": "press",
+    "rate": 0.004,
+    "note": "Simplified tax regime for small enterprises (Law 6 of 2023 on micro, small and medium enterprises: 0.4% of turnover for annual turnover under EGP 500,000; higher bands apply above). We did not read the law text itself; verify before use. The simulated shop's turnover is above EGP 500,000 in later years, so the tax module applies the band table below.",
+    "bands_egp_per_year": [[500000, 0.004], [2000000, 0.005], [3000000, 0.0075], [10000000, 0.01], [20000000, 0.015]]
+  },
+
+  "spoilage_benchmarks": {
+    "status": "official",
+    "items": [
+      {"value": 0.15, "stage": "distribution (wholesale + retail)", "crop": "fruits and vegetables", "region": "North Africa, West and Central Asia",
+       "source": "Gustavsson J. et al. (2011). Global food losses and food waste: extent, causes and prevention. FAO, Rome. Annex 4, weight percentages of food losses, https://www.fao.org/4/mb060e/mb060e05.pdf (read 2026-12-15). Same table: production 17%, post-harvest handling 10%, processing 20%, consumption 12%."},
+      {"value": 0.067, "stage": "retailers", "crop": "not named; grapes context", "region": "North Egypt",
+       "source": "Ali A., Tan Y., Yang S., Xia C., Long W. (2025). Foods 14(13):2351, doi:10.3390/foods14132351, citing FAO (2021) Food Loss Analysis for Grapes Value Chains in Egypt. Secondary citation; the FAO 2021 report itself was not read."}
+    ],
+    "use": "The simulator does not take a shrink rate as input. It models daily handling loss and a shelf-life cut-off per item; the resulting retail shrink is compared with this 6.7% to 15% band as a sanity check, not as validation."
+  }
+}

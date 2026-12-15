@@ -4,7 +4,7 @@ Ordering, markdown-only pricing, surplus diversion and a batch ledger for neighb
 
 FreshLoop answers four questions each day for a fruit and vegetable shop: how much to buy tomorrow, what each crate should cost on the shelf right now, which crates should leave the shelf tonight for juice, freeze-drying or pre-cut packs, and where every kilogram of every wholesale lot ended up. Prices only go down from the morning price; nothing depends on who the shopper is. No cameras on shoppers, no biometrics.
 
-[Phase 1 preprint](https://doi.org/10.5281/zenodo.24915644) · [Blueprint V3](docs/BLUEPRINT_V3.md) · [Store trial protocol](docs/STUDY_PROTOCOL.md) · [Model sweep](docs/sweep.md) · [Parts and costs](BOM.csv) · [Live lab](https://oasisagritech.org/products/freshloop/)
+[Phase 1 preprint](https://doi.org/10.5281/zenodo.24915644) · [Blueprint V3](docs/BLUEPRINT_V3.md) · [Store trial protocol](docs/STUDY_PROTOCOL.md) · [Model sweep](docs/sweep.md) · [Parts and costs](BOM.csv) · [Live lab](https://oasisagritech.org/products/freshloop/) · [Virtual store, Sadat City](virtual-store/README.md)
 
 **Stage: concept with working software.** The ordering, pricing and ledger code is tested. The store model runs on assumed inputs. Nothing has been run in a store yet.
 
@@ -32,6 +32,10 @@ Python 3.10+, no packages needed.
 ## What the model says (assumed inputs, not measurements)
 
 Across 50 seeds, most of the gain comes from ordering less. Markdowns alone more than halve waste. Once ordering is tight, little is left to divert, so processing is a waste outlet more than a profit centre. The size of the gain depends on how much the store over-buys today. See [Blueprint V3, section 8](docs/BLUEPRINT_V3.md#8-phase-1-result-what-the-store-model-says).
+
+## Virtual store (Sadat City)
+
+[`virtual-store/`](virtual-store/README.md) runs a simulated vegetable shop day by day from November 2023 to October 2026 on real Egyptian prices (WFP), CPI (FAOSTAT), EgyptERA electricity tariffs and minimum wages, with honestly scored tomato price forecasts and a swappable decision interface for a later AI agent. Model output on real prices and stated assumptions; see its [results](virtual-store/results/RESULTS.md) and [data gaps](virtual-store/docs/DATA_GAPS.md).
 
 ## What it cannot tell you
 
