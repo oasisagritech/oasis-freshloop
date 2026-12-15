@@ -1,12 +1,14 @@
 # FreshLoop
 
+**Software prototype (TRL 3)** · Offline store model and ledger. [Synthetic checks and limits](SOFTWARE-EVIDENCE.md). Hardware and field performance remain unverified.
+
 Ordering, markdown-only pricing, surplus diversion and a batch ledger for neighbourhood produce stores. Formerly "AIHUT".
 
 FreshLoop answers four questions each day for a fruit and vegetable shop: how much to buy tomorrow, what each crate should cost on the shelf right now, which crates should leave the shelf tonight for juice, freeze-drying or pre-cut packs, and where every kilogram of every wholesale lot ended up. Prices only go down from the morning price; nothing depends on who the shopper is. No cameras on shoppers, no biometrics.
 
 [Phase 1 preprint](https://doi.org/10.5281/zenodo.24915644) · [Blueprint V3](docs/BLUEPRINT_V3.md) · [Store trial protocol](docs/STUDY_PROTOCOL.md) · [Model sweep](docs/sweep.md) · [Parts and costs](BOM.csv) · [Live lab](https://oasisagritech.org/products/freshloop/) · [Virtual store, Sadat City](virtual-store/README.md)
 
-**Stage: concept with working software.** The ordering, pricing and ledger code is tested. The store model runs on assumed inputs. Nothing has been run in a store yet.
+The ordering, pricing and ledger code is tested. The store model runs on assumed inputs. Nothing has been run in a store yet.
 
 ## Run it
 
@@ -52,7 +54,7 @@ Haddad H. (2026). FreshLoop: an offline method for ordering, markdown-only prici
 
 Software (this version; [all versions](https://doi.org/10.5281/zenodo.24905379)):
 
-Haddad H. FreshLoop (v0.2.0) [Software]. Oasis Agritech. https://doi.org/10.5281/zenodo.24915275
+Haddad H. FreshLoop (v0.3.0) [Software]. Oasis Agritech. https://doi.org/10.5281/zenodo.24905379
 
 MIT licence (software). Documents CC BY 4.0. Author: Hicham Haddad (ORCID 0009-0006-3958-1190), Oasis Agritech. Works offline; no cloud service.
 

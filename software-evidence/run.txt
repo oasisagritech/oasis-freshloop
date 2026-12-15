@@ -1,0 +1,113 @@
+$ python -m pytest -p no:cacheprovider -q -rA
+
+................................                                         [100%]
+=================================== PASSES ====================================
+___________________ test_fill_refuses_without_single_marker ___________________
+---------------------------- Captured stdout call -----------------------------
+*Simulation results on assumed inputs (Table 1), 50 seeds of 28 days each. Median, with the 10th to 90th percentile range in brackets. These are not store measurements.*
+
+**Table 2.** Waste, profit and unmet demand by lever.
+
+| Arm | Waste, % of kg bought | Profit change vs baseline, % | Demand not met, % |
+|---|---|---|---|
+| Baseline | 13.1 (9.6 to 15.5) | — | 0.0 (0.0 to 0.2) |
+| Ordering only | 0.4 (0.3 to 0.7) | 41 (26 to 53) | 2.0 (1.1 to 4.0) |
+| Markdown only | 5.9 (3.3 to 8.2) | 10 (7 to 11) | 0.0 (0.0 to 0.2) |
+| Diversion only | 2.2 (1.6 to 2.7) | 27 (17 to 36) | 0.0 (0.0 to 0.2) |
+| All three | 0.4 (0.3 to 0.4) | 38 (24 to 51) | 2.1 (1.2 to 4.0) |
+
+**Table 3.** Sensitivity of the full system (all three levers) to one input at a time; other inputs at their defaults. Medians.
+
+| Input | Value | Baseline waste % | FreshLoop waste % | Profit change % | Demand not met % |
+|---|---|---|---|---|---|
+| `baseline_overbuy` | 1.05 | 3.3 | 0.4 | +4 | 2.1 |
+| `baseline_overbuy` | 1.2 | 13.1 | 0.4 | +38 | 2.1 |
+| `baseline_overbuy` | 1.35 | 21.6 | 0.4 | +115 | 2.1 |
+| `decay_per_day` | 8 | 10.8 | 0.4 | +40 | 2.1 |
+| `decay_per_day` | 12 | 13.1 | 0.4 | +38 | 2.1 |
+| `decay_per_day` | 18 | 14.2 | 0.4 | +37 | 2.3 |
+| `demand_swing` | 0.15 | 13.3 | 0.3 | +43 | 0.1 |
+| `demand_swing` | 0.3 | 13.1 | 0.4 | +38 | 2.1 |
+| `demand_swing` | 0.5 | 13.2 | 0.4 | +28 | 7.7 |
+| `elasticity` | 0.5 | 13.1 | 0.4 | +37 | 2.0 |
+| `elasticity` | 1.5 | 13.1 | 0.4 | +38 | 2.1 |
+| `elasticity` | 2.5 | 13.1 | 0.4 | +40 | 2.1 |
+| `processing_net_per_kg` | 0.0 | 13.1 | 0.4 | +38 | 2.1 |
+| `processing_net_per_kg` | 0.8 | 13.1 | 0.4 | +38 | 2.1 |
+| `processing_net_per_kg` | 2.0 | 13.1 | 0.4 | +38 | 2.1 |
+| `handling_loss` | 0.0 | 13.0 | 0.0 | +39 | 2.1 |
+| `handling_loss` | 0.02 | 13.1 | 0.4 | +38 | 2.1 |
+| `handling_loss` | 0.05 | 13.3 | 0.9 | +37 | 2.0 |
+| `bargain_share` | 0.0 | 14.7 | 0.4 | +35 | 3.1 |
+| `bargain_share` | 0.25 | 13.1 | 0.4 | +38 | 2.1 |
+| `bargain_share` | 0.5 | 11.6 | 0.4 | +40 | 1.9 |
+
+=========================== short test summary info ===========================
+PASSED paper/test_analysis.py::test_quantiles
+PASSED paper/test_analysis.py::test_arm_table_shape_and_baseline
+PASSED paper/test_analysis.py::test_fill_refuses_without_single_marker
+PASSED tests/test_freshloop.py::test_mango_example
+PASSED tests/test_freshloop.py::test_price_never_rises_above_base
+PASSED tests/test_freshloop.py::test_price_never_rises_as_freshness_falls
+PASSED tests/test_freshloop.py::test_evening_discount_band
+PASSED tests/test_freshloop.py::test_floor_caps_at_base
+PASSED tests/test_freshloop.py::test_round_price
+PASSED tests/test_freshloop.py::test_buy_ceiling
+PASSED tests/test_freshloop.py::test_glut
+PASSED tests/test_freshloop.py::test_carryover_drops_crates_that_will_be_too_soft
+PASSED tests/test_freshloop.py::test_forecast_moving_average
+PASSED tests/test_freshloop.py::test_order_line_flags
+PASSED tests/test_freshloop.py::test_ledger_mass_balance_and_pnl
+PASSED tests/test_freshloop.py::test_ledger_is_append_only_and_chained
+PASSED tests/test_freshloop.py::test_rng_is_park_miller
+PASSED tests/test_freshloop.py::test_simulation_is_deterministic
+PASSED tests/test_freshloop.py::test_mass_balance_in_simulation
+PASSED tests/test_freshloop.py::test_freshloop_cuts_waste_under_default_assumptions
+PASSED virtual-store/tests/test_vstore.py::test_electricity_flat_bracket_april_2026
+PASSED virtual-store/tests/test_vstore.py::test_minimum_wage_steps
+PASSED virtual-store/tests/test_vstore.py::test_fx_shows_march_2024_float
+PASSED virtual-store/tests/test_vstore.py::test_wholesale_ratio_from_quotes
+PASSED virtual-store/tests/test_vstore.py::test_daily_interpolation_hits_mid_month_values
+PASSED virtual-store/tests/test_vstore.py::test_policy_sees_no_future
+PASSED virtual-store/tests/test_vstore.py::test_mass_balance
+PASSED virtual-store/tests/test_vstore.py::test_rules_waste_less_than_fixed_order
+PASSED virtual-store/tests/test_vstore.py::test_gate_caps_orders_and_logs
+PASSED virtual-store/tests/test_vstore.py::test_seasonal_naive_and_intervals
+PASSED virtual-store/tests/test_vstore.py::test_rolling_eval_uses_only_past
+PASSED virtual-store/tests/test_vstore.py::test_fill_gaps_marks_missing
+32 passed in 8.51s
+
+$ python software/freshloop_cli.py simulate --seed 7 --days 28 --json
+
+{
+ "baseline": {
+  "bought_kg": 3360.0,
+  "fresh_kg": 2835.1245,
+  "markdown_kg": 0.0,
+  "diverted_kg": 0.0,
+  "waste_kg": 369.7482,
+  "unmet_kg": 0.0,
+  "shrink_pct": 11.004,
+  "revenue": 4536.1992,
+  "cost": 3131.5505,
+  "processing_net": 0.0,
+  "profit": 1404.6487,
+  "profit_per_kg_bought": 0.4181
+ },
+ "freshloop": {
+  "bought_kg": 2867.3128,
+  "fresh_kg": 2546.8383,
+  "markdown_kg": 285.713,
+  "diverted_kg": 0.0,
+  "waste_kg": 11.8183,
+  "unmet_kg": 59.9886,
+  "shrink_pct": 0.412,
+  "revenue": 4467.9036,
+  "cost": 2647.7107,
+  "processing_net": 0.0,
+  "profit": 1820.1929,
+  "profit_per_kg_bought": 0.6348
+ }
+}
+
+Result: 32 passed

@@ -1,0 +1,30 @@
+{
+ "baseline": {
+  "bought_kg": 3360.0,
+  "fresh_kg": 2835.1245,
+  "markdown_kg": 0.0,
+  "diverted_kg": 0.0,
+  "waste_kg": 369.7482,
+  "unmet_kg": 0.0,
+  "shrink_pct": 11.004,
+  "revenue": 4536.1992,
+  "cost": 3131.5505,
+  "processing_net": 0.0,
+  "profit": 1404.6487,
+  "profit_per_kg_bought": 0.4181
+ },
+ "freshloop": {
+  "bought_kg": 2867.3128,
+  "fresh_kg": 2546.8383,
+  "markdown_kg": 285.713,
+  "diverted_kg": 0.0,
+  "waste_kg": 11.8183,
+  "unmet_kg": 59.9886,
+  "shrink_pct": 0.412,
+  "revenue": 4467.9036,
+  "cost": 2647.7107,
+  "processing_net": 0.0,
+  "profit": 1820.1929,
+  "profit_per_kg_bought": 0.6348
+ }
+}
