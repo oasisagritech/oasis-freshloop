@@ -3,8 +3,10 @@ cff-version: 1.2.0
 message: If you use this work, please cite it as below.
 type: software
 title: 'FreshLoop: ordering, markdown-only pricing, surplus diversion and a batch ledger for produce stores'
-abstract: Offline store ordering, shelf pricing, diversion and mass accounting. The virtual store combines
-  published price series with simulated store activity. Store performance awaits independent validation.
+abstract: Offline order sheet, markdown-only shelf pricing, diversion of soft stock to juice, freeze-drying
+  or pre-cut packs, and an append-only ledger that traces every kilogram of every wholesale lot, with
+  a store model and a trial protocol. Concept with working software; it has not yet been run in a store.
+  Version 0.3.0 adds published software checks on synthetic data (SOFTWARE-EVIDENCE.md); the stage is still concept.
 authors:
 - given-names: Hicham
   family-names: Haddad

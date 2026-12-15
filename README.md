@@ -1,6 +1,6 @@
 # FreshLoop
 
-**Software prototype (TRL 3)** · Offline store model and ledger. [Synthetic checks and limits](SOFTWARE-EVIDENCE.md). Hardware and field performance remain unverified.
+**Concept (TRL 2)** · Offline store model and ledger: software checked on synthetic data only ([checks and limits](SOFTWARE-EVIDENCE.md)). No physical build, real data or field trial yet.
 
 Ordering, markdown-only pricing, surplus diversion and a batch ledger for neighbourhood produce stores. Formerly "AIHUT".
 
@@ -8,7 +8,7 @@ FreshLoop answers four questions each day for a fruit and vegetable shop: how mu
 
 [Phase 1 preprint](https://doi.org/10.5281/zenodo.24915644) · [Blueprint V3](docs/BLUEPRINT_V3.md) · [Store trial protocol](docs/STUDY_PROTOCOL.md) · [Model sweep](docs/sweep.md) · [Parts and costs](BOM.csv) · [Live lab](https://oasisagritech.org/products/freshloop/) · [Virtual store, Sadat City](virtual-store/README.md)
 
-The ordering, pricing and ledger code is tested. The store model runs on assumed inputs. Nothing has been run in a store yet.
+**Stage: concept with working software.** The ordering, pricing and ledger code is tested. The store model runs on assumed inputs. Nothing has been run in a store yet.
 
 ## Run it
 
