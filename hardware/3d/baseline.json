@@ -1,0 +1,32 @@
+{
+  "plate-bottom": {
+    "volume": 115313.2,
+    "bed_area": 18987.9,
+    "overhang": 111.0,
+    "size": [
+      160.0,
+      120.0,
+      7.9
+    ]
+  },
+  "plate-top": {
+    "volume": 115313.2,
+    "bed_area": 18987.9,
+    "overhang": 111.0,
+    "size": [
+      160.0,
+      120.0,
+      7.9
+    ]
+  },
+  "sensor-cap": {
+    "volume": 3690.7,
+    "bed_area": 772.2,
+    "overhang": 32.0,
+    "size": [
+      30.0,
+      26.0,
+      14.0
+    ]
+  }
+}
