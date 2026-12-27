@@ -15,6 +15,12 @@ Source: `freshloop.scad` (OpenSCAD 2021.01 or later). Board and sensor sizes are
 
 **Revision 3 (2026-12-18):** Both load-cell plates are a 2.4 mm skin with a 6 mm ribbed grid: a rim, ribs from the load-cell pad to the corners and edges, and a solid block under the pad. Print with the flat skin on the bed. The vented cap has soft edges. Hole sizes and positions, seats, fits and overall sizes are unchanged; checked with `parts_check.json` (OasisAgritech parts checker). Solid volume is the plastic in a fully solid part; real prints use less with infill.
 
+## Printing
+
+- Stage 1, bench and demo: PLA+, indoors only. It softens at about 55–60 °C: never outdoors or in a barn, and never left in a parked vehicle or closed trunk in a warm climate.
+- Stage 2, field trial, once the geometry is settled: ASA for sun and barns, or PETG for shade. Set `material_profile` to `ASA_FIELD` or `PETG_FIELD` and export again; the STL files are `PLA_BENCH`.
+- Guide: https://oasisagritech.org/designs/print-guide/
+
 3D view: https://oasisagritech.org/designs/freshloop/
 
 Licence: CERN-OHL-P-2.0 (hardware).

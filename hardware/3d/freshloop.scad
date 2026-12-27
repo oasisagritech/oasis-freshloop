@@ -38,10 +38,10 @@ module sensor_cap() {
   }
 }
 
-if (part == "plate-bottom") plate(false);
-if (part == "plate-top") plate(true);
-if (part == "sensor-cap") sensor_cap();
-if (part == "all") {
+mat_scale() if (part == "plate-bottom") plate(false);
+mat_scale() if (part == "plate-top") plate(true);
+mat_scale() if (part == "sensor-cap") sensor_cap();
+mat_scale() if (part == "all") {
   translate([0, 0, 0]) plate(false);
   translate([0, 135, 0]) plate(true);
   translate([180, 0, 0]) sensor_cap();
