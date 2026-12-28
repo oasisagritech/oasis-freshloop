@@ -1,0 +1,61 @@
+# SPDX-FileCopyrightText: 2026 Hicham Haddad (Oasis Agritech)
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Open Know-How (OKH) manifest, format v2.4 from the Internet of Production Alliance
+# (https://github.com/iop-alliance/OpenKnowHow). It lists, in machine-readable form, where the
+# documentation that DIN SPEC 3105-1 and the OSHWA definition ask for lives in this repository,
+# so that open hardware search engines and reviewers can find it.
+
+okhv = "2.4"
+name = "FreshLoop"
+repo = "https://github.com/oasisagritech/oasis-freshloop"
+version = "0.3.0"
+release = "https://doi.org/10.5281/zenodo.24905379"
+license = "MIT AND CERN-OHL-P-2.0 AND CC-BY-4.0"
+licensor = "Hicham Haddad (Oasis Agritech) <info@oasisagritech.org>"
+organization = "Oasis Agritech"
+function = "Order against a forecast, mark aging stock down (never up), send soft stock to juice or freeze-drying, and trace every kilogram of every wholesale lot. Concept with working software and a browser lab; not yet run in a store. Research design at technology readiness level 2: not yet field-tested."
+documentation-language = "en"
+technology-readiness-level = "OTRL-2"
+documentation-readiness-level = "ODRL-2"
+publication = "https://doi.org/10.5281/zenodo.24905379"
+readme = "README.md"
+contribution-guide = ".github/CONTRIBUTING.md"
+bom = "BOM.csv"
+manufacturing-instructions = "hardware/3d/README.md"
+source = ["hardware/3d/freshloop.scad", "hardware/3d/oasis_lib.scad"]
+
+[[image]]
+location = "hardware/3d/preview.png"
+depicts = "Preview of the FreshLoop design"
+
+[[part]]
+name = "plate bottom"
+tsdc = "3DP"
+export = ["hardware/3d/stl/plate-bottom.stl"]
+[part.outer-dimensions]
+width = 160.0
+depth = 120.0
+height = 7.9
+
+[[part]]
+name = "plate top"
+tsdc = "3DP"
+export = ["hardware/3d/stl/plate-top.stl"]
+[part.outer-dimensions]
+width = 160.0
+depth = 120.0
+height = 7.9
+
+[[part]]
+name = "sensor cap"
+tsdc = "3DP"
+export = ["hardware/3d/stl/sensor-cap.stl"]
+[part.outer-dimensions]
+width = 30.0
+depth = 26.0
+height = 14.0
+
+[[software]]
+release = "https://doi.org/10.5281/zenodo.24905379"
+installation-guide = "README.md"
