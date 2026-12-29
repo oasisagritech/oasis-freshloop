@@ -75,12 +75,17 @@ def test_forecast_moving_average():
         forecast_kg([])
 
 
+def test_order_line_default_safety_is_15_percent():
+    # Blueprint v3, the paper and simulate.py all state 15%.
+    assert order_line("MANGO", forecast=100, carryover=20)["fresh_kg"] == pytest.approx(95.0)
+
+
 def test_order_line_flags():
     line = order_line("MANGO", forecast=100, carryover=20, wholesale_price=1.10,
                       retail_target=1.60, target_margin=0.35, expected_shrink=0.10,
                       essential=False)
     assert "over_ceiling" in line["flags"]
-    assert line["fresh_kg"] == pytest.approx(42.5)
+    assert line["fresh_kg"] == pytest.approx(47.5)
     glut = order_line("MANGO", 100, 0, wholesale_price=0.60, moving_avg_30d=1.0,
                       processing_capacity_kg=30)
     assert "glut" in glut["flags"] and glut["processing_kg"] == 30

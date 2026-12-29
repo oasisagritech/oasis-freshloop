@@ -22,7 +22,7 @@ def forecast_kg(history_kg, weather_factor=1.0, window=7):
     return sum(recent) / len(recent) * weather_factor
 
 
-def order_line(sku, forecast, carryover, safety=0.05, wholesale_price=None,
+def order_line(sku, forecast, carryover, safety=0.15, wholesale_price=None,
                retail_target=None, target_margin=None, expected_shrink=None,
                moving_avg_30d=None, processing_capacity_kg=0.0, essential=True,
                over_ceiling_cut=0.5):
