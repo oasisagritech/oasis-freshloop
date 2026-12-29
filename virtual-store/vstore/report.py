@@ -418,7 +418,8 @@ def page_body(bt, fc, k, chart_dir):
     sf_phrase = (f"rises across the whole range tested (0 to {top_sf:.0f}%)" if best_sf == top_sf
                  else f"peaks at about {best_sf:.0f}% safety stock")
     m = pr["p50"] / 36
-    verdict = ("roughly breaks even" if abs(m) < 1500 else
+    verdict = ("loses money in every likely run" if pr["p95"] < 0 else
+               "roughly breaks even" if abs(m) < 1500 else
                ("makes a small profit" if m > 0 else "loses money"))
     short = {"Shop volume": "shop volume", "Obour wholesale / retail ratio": "the Obour wholesale-to-retail gap",
              "Transport": "daily transport cost", "Paid staff at minimum wage": "the number of paid staff",
@@ -472,7 +473,7 @@ def page_body(bt, fc, k, chart_dir):
 <details><summary>Sensitivity table (3-year real profit, EGP)</summary>
 <table><thead><tr><th>Input</th><th>Low</th><th>Profit</th><th>High</th><th>Profit</th></tr></thead><tbody>{sens_rows}</tbody></table></details>
 <h3>Safety stock: the rules' own lever</h3>
-<p>The base rules order the 7-day average plus 10%. In this model that is too lean: buying more costs a little extra waste but serves more shoppers. Profit {sf_phrase}. The model probably understates how fast extra stock loses quality in a hot shop with no cold room, so treat this as a direction to test, not a setting to copy. It follows from the model's assumed demand noise and shelf lives. A real shop would tune it on its own sales.</p>
+<p>The base rules order the 7-day average plus 10%. (This table uses fewer random runs than the figure at the top, so its 10% row differs slightly.) In this model that is too lean: buying more costs a little extra waste but serves more shoppers. Profit {sf_phrase}. The model probably understates how fast extra stock loses quality in a hot shop with no cold room, so treat this as a direction to test, not a setting to copy. It follows from the model's assumed demand noise and shelf lives. A real shop would tune it on its own sales.</p>
 <table><thead><tr><th>Safety stock</th><th>3-year real profit, EGP</th><th>Shrink %</th><th>Demand served %</th></tr></thead><tbody>{sweep_rows}</tbody></table>
 </section>
 
@@ -499,7 +500,7 @@ def page_body(bt, fc, k, chart_dir):
 <h2>From rules to an AI-run shop</h2>
 <ol class="vs-stages">
 <li><b>Shadow.</b> The AI proposes each morning's order and price list. The shopkeeper decides as usual. We log both and score them on waste, stock-outs and margin.</li>
-<li><b>Suggest and approve.</b> The AI's list is the default, and the shopkeeper approves or edits every line. In the backtest, a stand-in reviewer capped a bolder proposer (30% safety stock) at 25% above last week's sales. It accepted the proposal unchanged on {bt['gate']['agreement_rate'] * 100:.0f}% of days. Shrink barely moved ({bt['gate']['proposer_alone_shrink_pct']:.1f}% to {bt['gate']['shrink_pct']:.1f}%), but 3-year real profit fell from {egp(bt['gate']['proposer_alone_profit_real'])} to {egp(bt['gate']['profit_real'])} EGP: the cap cost more in lost sales than it saved in waste. This is why each stage is judged on measured results, and why the human's edits are scored too.</li>
+<li><b>Suggest and approve.</b> The AI's list is the default, and the shopkeeper approves or edits every line. In the backtest, a stand-in reviewer capped a bolder proposer (30% safety stock) at 25% above last week's sales, in one run of the model. It accepted the proposal unchanged on {bt['gate']['agreement_rate'] * 100:.0f}% of days. Shrink barely moved ({bt['gate']['proposer_alone_shrink_pct']:.1f}% to {bt['gate']['shrink_pct']:.1f}%), but 3-year real profit fell from {egp(bt['gate']['proposer_alone_profit_real'])} to {egp(bt['gate']['profit_real'])} EGP: the cap cost more in lost sales than it saved in waste. This is why each stage is judged on measured results, and why the human's edits are scored too.</li>
 <li><b>Approve by exception.</b> Lines inside agreed limits go through automatically, for example an order within 30% of last week's sales and a price at or below the morning ceiling. Anything outside them waits for a human.</li>
 <li><b>Run with audit.</b> Only after the measured record holds for a full season, and can be withdrawn at any time. Prices still only go down during the day and never depend on who the shopper is.</li>
 </ol>
