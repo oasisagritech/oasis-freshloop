@@ -6,13 +6,14 @@ title: 'FreshLoop: ordering, markdown-only pricing, surplus diversion and a batc
 abstract: Offline order sheet, markdown-only shelf pricing, diversion of soft stock to juice, freeze-drying
   or pre-cut packs, and an append-only ledger that traces every kilogram of every wholesale lot, with
   a store model and a trial protocol. Concept with working software; it has not yet been run in a store.
-  Version 0.3.0 adds published software checks on synthetic data (SOFTWARE-EVIDENCE.md); the stage is still concept.
+  Version 0.3.0 adds published software checks on synthetic data (SOFTWARE-EVIDENCE.md); the stage is
+  still concept.
 authors:
 - given-names: Hicham
   family-names: Haddad
   affiliation: Oasis Agritech
   orcid: https://orcid.org/0009-0006-3958-1190
-version: 0.3.0
+version: 0.4.0
 license: MIT
 repository-code: https://github.com/oasisagritech/oasis-freshloop
 url: https://oasisagritech.org/products/freshloop/

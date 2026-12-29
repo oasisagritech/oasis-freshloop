@@ -54,7 +54,7 @@ Haddad H. (2026). FreshLoop: an offline method for ordering, markdown-only prici
 
 Software (this version; [all versions](https://doi.org/10.5281/zenodo.24905379)):
 
-Haddad H. FreshLoop (v0.3.0) [Software]. Oasis Agritech. https://doi.org/10.5281/zenodo.24905379
+Haddad H. FreshLoop (v0.4.0) [Software]. Oasis Agritech. https://doi.org/10.5281/zenodo.24905379
 
 MIT licence (software). Documents CC BY 4.0. Author: Hicham Haddad (ORCID 0009-0006-3958-1190), Oasis Agritech. Works offline; no cloud service.
 
